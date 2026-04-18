@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocIntegrity | Stitched Authorship Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav>
+        <div class="logo">DocIntegrity <span class="badge">Forensics</span></div>
+        <div class="nav-links">
+            <a href="#">Dashboard</a>
+            <a href="#">Documentation</a>
+            <a href="#">API</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Upload Section -->
+        <section id="upload-section" class="glass-card">
+            <div class="upload-container" id="drop-zone">
+                <i class="fas fa-file-upload fa-3x"></i>
+                <h2>Upload Research Paper</h2>
+                <p>Drag and drop your PDF here or click to browse</p>
+                <input type="file" id="file-input" accept=".pdf" hidden>
+                <button class="btn-primary" onclick="document.getElementById('file-input').click()">Select PDF</button>
+            </div>
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing document stylometry and clusters...</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="hidden">
+            <div class="dashboard-grid">
+                <!-- Summary Cards -->
+                <div class="card summary-card">
+                    <h3>Stitched Score</h3>
+                    <div class="score-container">
+                        <div class="progress-circle" id="score-circle">
+                            <span id="stitch-score">0%</span>
+                        </div>
+                    </div>
+                    <p id="score-label">Calculating...</p>
+                </div>
+
+                <div class="card metric-card">
+                    <div class="metric">
+                        <span class="label">Estimated Authors</span>
+                        <span class="value" id="author-count">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Total Paragraphs</span>
+                        <span class="value" id="total-paras">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Suspicious Points</span>
+                        <span class="value highlight" id="suspicious-count">0</span>
+                    </div>
+                </div>
+
+                <!-- Authorship Heatmap -->
+                <div class="card heatmap-card full-width">
+                    <h3>Authorship Heatmap</h3>
+                    <p class="subtitle">Each block represents a paragraph. Colors represent distinct authorship clusters.</p>
+                    <div class="heatmap-grid" id="heatmap-grid">
+                        <!-- Blocks injected by JS -->
+                    </div>
+                    <div class="legend" id="heatmap-legend">
+                        <!-- Legend injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Analysis Graphs -->
+                <div class="card graph-card">
+                    <h3>Cluster Distribution</h3>
+                    <canvas id="clusterChart"></canvas>
+                </div>
+
+                <div class="card graph-card">
+                    <h3>Style Variance</h3>
+                    <canvas id="varianceChart"></canvas>
+                </div>
+
+                <!-- Suspicious Sections -->
+                <div class="card forensic-card full-width">
+                    <h3>Forensic Flags & Suspicious Paragraphs</h3>
+                    <div class="forensic-list" id="suspicious-list">
+                        <!-- Flagged items injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Source Matching -->
+                <div class="card source-card full-width">
+                    <h3>Semantic Source Matching</h3>
+                    <p class="subtitle">Potential matches found in academic databases for flagged segments.</p>
+                    <div class="source-grid" id="source-grid">
+                        <!-- Source cards injected by JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn-secondary" onclick="resetUI()">Analyze New Document</button>
+                <button class="btn-primary">Download Forensic Report</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="paragraph-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h4 id="modal-title">Paragraph Details</h4>
+            <div class="modal-body">
+                <p id="modal-text"></p>
+                <div class="modal-meta">
+                    <span id="modal-author"></span>
+                    <span id="modal-reason"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
